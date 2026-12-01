@@ -1,53 +1,31 @@
 package com.college.controllers;
 
 
-import com.college.Post;
-import com.college.User;
-import com.college.responses.BasicResponse;
-import com.college.responses.ServerTimeResponse;
-import com.college.responses.UserDataResponse;
-import jakarta.annotation.PostConstruct;
+import com.college.entities.Product;
+import com.college.utils.DbUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-import java.util.Date;
+
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 
 
 @RestController
 public class GeneralController {
-    private User user;
 
-    @PostConstruct
-    public void init () {
-        this.user = new User();
-        user.setFirstName("Shai");
-        user.setLastName("Givati");
-        Post post = new Post();
-        post.setText("Check out my new computer");
-        post.setTime(new Date());
-        user.setPostList(List.of(post));
+    @Autowired
+    private DbUtils dbUtils;
+
+    private List<Product> products = new ArrayList<>();
+
+    @RequestMapping ("/add-product")
+    public void addProduct (String name, float price) {
+        Product product = new Product(name, price);
+        this.dbUtils.saveProduct(product);
     }
 
-    @RequestMapping ("server-time")
-    public BasicResponse getServerTime () {
-        Date date = new Date();
-        ServerTimeResponse serverTimeResponse = new ServerTimeResponse(
-                true,
-                null,
-                date.toString()
-        );
-        return serverTimeResponse;
+    @RequestMapping("/get-products-list")
+    public List<Product> getProducts () {
+        return this.dbUtils.fetchProductsByPriceRange(1500, 2500);
     }
-
-    @RequestMapping(value = "random")
-    public int getRandomNumber (int start, int end) {
-        Random random = new Random();
-        return random.nextInt(start, end);
-    }
-
-    @RequestMapping ("data")
-    public UserDataResponse getUserData () {
-        return new UserDataResponse(true, null, this.user);
-    }
-
 }
