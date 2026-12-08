@@ -18,14 +18,4 @@ public class GeneralController {
 
     private List<Product> products = new ArrayList<>();
 
-    @RequestMapping ("/add-product")
-    public void addProduct (String name, float price) {
-        Product product = new Product(name, price);
-        this.dbUtils.saveProduct(product);
-    }
-
-    @RequestMapping("/get-products-list")
-    public List<Product> getProducts () {
-        return this.dbUtils.fetchProductsByPriceRange(1500, 2500);
-    }
 }
