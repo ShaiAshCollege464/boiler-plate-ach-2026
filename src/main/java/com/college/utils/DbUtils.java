@@ -26,5 +26,10 @@ public class DbUtils implements ApplicationRunner {
                 "SELECT current_database() AS database_name, current_schema() AS schema_name, current_user AS username");
         LOGGER.info("Connected to PostgreSQL: database={}, schema={}, user={}",
                 connection.get("database_name"), connection.get("schema_name"), connection.get("username"));
+        LOGGER.info("-------------------------------");
+        LOGGER.info("-------------------------------");
+        LOGGER.info("-------------------------------");
+        LOGGER.info("-------------------------------");
+        LOGGER.info("-------------------------------");
     }
 }
